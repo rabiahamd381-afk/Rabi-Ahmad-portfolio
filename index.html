@@ -103,10 +103,11 @@
         background:
           radial-gradient(640px 420px at 88% 12%, rgba(0, 168, 232, 0.20), transparent 65%),
           radial-gradient(760px 520px at 6% -10%, rgba(10, 107, 255, 0.24), transparent 62%),
+          radial-gradient(560px 360px at 50% 108%, rgba(245, 193, 92, 0.14), transparent 65%),
           linear-gradient(rgba(125, 184, 255, 0.07) 1px, transparent 1px),
           linear-gradient(90deg, rgba(125, 184, 255, 0.07) 1px, transparent 1px),
           linear-gradient(180deg, #07142f 0%, var(--bg) 100%);
-        background-size: auto, auto, 44px 44px, 44px 44px, auto;
+        background-size: auto, auto, auto, 44px 44px, 44px 44px, auto;
         border-bottom: 1px solid var(--line);
       }
       .hero::after {
@@ -132,7 +133,7 @@
         font-size: clamp(38px, 5.2vw, 58px); line-height: 1.06; letter-spacing: -0.02em;
         margin: 22px 0 18px;
       }
-      h1 .hl { color: var(--accent-2); }
+      h1 .hl { background: linear-gradient(92deg, var(--accent-2) 10%, #f5c15c 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
       .hero-sub { font-size: 18.5px; color: var(--ink-2); max-width: 34em; margin: 0 0 30px; }
       .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
       .hero-stats { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px dashed var(--line); padding-top: 24px; }
@@ -198,10 +199,10 @@
       .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
       .svc {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 28px 26px 24px; display: flex; flex-direction: column;
+        padding: 28px 26px 24px; display: flex; flex-direction: column; position: relative; overflow: hidden;
         transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
       }
-      .svc:hover { border-color: var(--accent); box-shadow: 0 22px 44px -20px rgba(10, 90, 220, 0.55); transform: translateY(-3px); }
+      .svc:hover { border-color: var(--accent); box-shadow: 0 26px 48px -20px rgba(10, 90, 220, 0.6), 0 0 0 1px rgba(245, 193, 92, .18); transform: translateY(-4px); }
       .svc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
       .svc-icon {
         width: 50px; height: 50px; border-radius: 13px; flex: none;
@@ -243,8 +244,18 @@
       .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
       .work {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 26px; display: flex; flex-direction: column;
+        padding: 26px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
       }
+      .work::before, .svc::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, #f5c15c, #2dd4ff); opacity: .85;
+      }
+      .work:hover { border-color: rgba(45, 212, 255, .55); box-shadow: 0 26px 48px -20px rgba(10, 90, 220, .55), 0 0 0 1px rgba(245, 193, 92, .18); transform: translateY(-4px); }
+      /* Work thumbnails */
+      .work-thumb { overflow: hidden; border-radius: 12px; margin-bottom: 18px; }
+      .work-thumb img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; transition: transform .5s ease; }
+      .work:hover .work-thumb img { transform: scale(1.05); }
       .work-badge {
         align-self: flex-start; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
         letter-spacing: .13em; text-transform: uppercase; color: #f5c15c;
@@ -622,6 +633,7 @@
           </div>
           <div class="work-grid">
             <article class="work reveal">
+              <div class="work-thumb"><img src="project-clinic.png" alt="Modern clinic reception with a phone showing a WhatsApp chat" loading="lazy" /></div>
               <span class="work-badge">Sample Campaign — Practice Project</span>
               <h3>WhatsApp Leads for a Local Clinic</h3>
               <p class="biz">Business type · Local healthcare services</p>
@@ -637,6 +649,7 @@
             </article>
 
             <article class="work reveal">
+              <div class="work-thumb"><img src="project-institute.png" alt="Students in a modern classroom with a laptop showing a lead form" loading="lazy" /></div>
               <span class="work-badge">Sample Campaign — Practice Project</span>
               <h3>Lead Form Campaign for a Training Institute</h3>
               <p class="biz">Business type · Education &amp; courses</p>
@@ -652,6 +665,7 @@
             </article>
 
             <article class="work reveal">
+              <div class="work-thumb"><img src="project-store.png" alt="Online store website shown on a laptop and a phone" loading="lazy" /></div>
               <span class="work-badge">Sample Campaign — Practice Project</span>
               <h3>Sales Campaign Plan for an Online Store</h3>
               <p class="biz">Business type · E-commerce / online retail</p>
@@ -674,6 +688,7 @@
           </div>
           <div class="work-grid">
             <article class="work reveal">
+              <div class="work-thumb"><img src="project-yacht.png" alt="Tiny workers building a giant luxury yacht in a shipyard" loading="lazy" /></div>
               <span class="work-badge">Miniature World Series</span>
               <h3>Tiny Workers Build a Giant Luxury Yacht</h3>
               <p class="biz">AI Video Series · 6 connected parts, 60 seconds</p>
@@ -689,6 +704,7 @@
             </article>
 
             <article class="work reveal">
+              <div class="work-thumb"><img src="project-treehouse.png" alt="Tiny workers building a treehouse village around a giant tree" loading="lazy" /></div>
               <span class="work-badge">Miniature World Series</span>
               <h3>Magical Treehouse Village</h3>
               <p class="biz">AI Video Series · 7 connected parts</p>
@@ -704,6 +720,7 @@
             </article>
 
             <article class="work reveal">
+              <div class="work-thumb"><img src="project-tunnel.png" alt="Tiny workers building a giant underwater tunnel with fish swimming" loading="lazy" /></div>
               <span class="work-badge">Miniature World Series</span>
               <h3>Giant Underwater Tunnel &amp; More</h3>
               <p class="biz">AI Video Series · Vertical 9:16, made for Shorts &amp; Reels</p>
