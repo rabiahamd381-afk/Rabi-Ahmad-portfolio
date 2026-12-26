@@ -1,0 +1,20 @@
+name: Rename portfolio
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "rabiahamd381-afk"
+          git config user.email "rabiahamd381-afk@users.noreply.github.com"
+          SRC=$(git log --diff-filter=A --format=%H -- portfolio-preview.html | head -n 1)
+          git checkout "$SRC" -- portfolio-preview.html
+          git mv portfolio-preview.html index.html
+          git rm .github/workflows/rename-portfolio.yml
+          git commit -m "New portfolio design black neon green with client videos"
+          git push
