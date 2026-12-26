@@ -1,0 +1,16 @@
+name: Rename portfolio
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "rabiahamd381-afk"
+          git config user.email "rabiahamd381-afk@users.noreply.github.com"
+          git mv -f portfolio-preview.html index.html
+          git rm .github/workflows/rename-portfolio.yml
+          git commit -m "Multi-page portfolio, videos load only on Work page"
+          git push
