@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rabiahamd381-afk.github.io/Rabi-Ahmad-portfolio/sitemap.xml
